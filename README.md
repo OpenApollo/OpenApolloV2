@@ -136,7 +136,7 @@ Basic usage instructions:
 
 # **Licensing**
 
-# Definitions
+## Definitions
 
 a) "OpenApolloV2 repository" refers to the repository containing the files available at https://github.com/OpenApollo/OpenApolloV2.
 
