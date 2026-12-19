@@ -140,17 +140,16 @@ Basic usage instructions:
 
 a) "OpenApolloV2 repository" refers to the repository containing the files available at https://github.com/OpenApollo/OpenApolloV2.
 
----
 
 Unless otherwise specified:
 
-All files within the `Circuit/` directory of the OpenApolloV2 repository are licensed under the **CERN Open Hardware Licence Version 2 - Weakly Reciprocal (CERN-OHL-W-2.0)** and are subject to its terms and conditions. The full license can be read here: [./Circuit/LICENSE](./Circuit/LICENSE)
+All files within the `Circuit/` directory of the OpenApolloV2 repository are licensed under the **CERN Open Hardware Licence Version 2 - Weakly Reciprocal (CERN-OHL-W-2.0)** and are subject to its terms and conditions. The full license can be read [here](./Circuit/LICENSE).
 
-All files within the `Software/` directory of the OpenApolloV2 repository are licensed under the **MIT License (MIT)** and are subject to its terms and conditions. The full license can be read here: [./Software/LICENSE](./Software/LICENSE)
+All files within the `Software/` directory of the OpenApolloV2 repository are licensed under the **MIT License (MIT)** and are subject to its terms and conditions. The full license can be read [here](./Software/LICENSE).
 
 Third-party materials, dependencies, and externally sourced files retain their respective licenses and are not automatically covered by the licenses specified above.
 
 Please refer to the respective license texts located within their corresponding directories for the complete terms and conditions.
 
 The current version of this Licensing section was established
-on December 20, 2026, at 12:36 PM (CET).
+on December 20, 2026, at 12:38 PM (CET).
