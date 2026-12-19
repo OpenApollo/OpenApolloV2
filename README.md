@@ -136,9 +136,11 @@ Basic usage instructions:
 
 # **Licensing**
 
-## Definitions
+# Definitions
 
 a) "OpenApolloV2 repository" refers to the repository containing the files available at https://github.com/OpenApollo/OpenApolloV2.
+
+------
 
 
 Unless otherwise specified:
@@ -152,4 +154,4 @@ Third-party materials, dependencies, and externally sourced files retain their r
 Please refer to the respective license texts located within their corresponding directories for the complete terms and conditions.
 
 The current version of this Licensing section was established
-on December 20, 2026, at 12:38 PM (CET).
+on December 20, 2026, at 12:39 PM (CET).
