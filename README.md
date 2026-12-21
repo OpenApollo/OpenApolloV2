@@ -5,7 +5,7 @@ The OpenApollo Project strives to lower the barrier of entry for beginners into 
 
 Designing the flight controller of a rocket is often the most intimidating parts of such a project, as it needs to be absolutely foolproof. It requires in-depth knowledge to make a high-speed servo-gyro feedback loop for flight stabilization, implement redundancy and failure handling, and have it be able to work in harsh conditions.
 
-OpenApollo V2 provides a pre-built, open-sourced platform to make one of the most difficult parts of amateur rocketry more tolerable. Designing low-level control is incredibly difficult for beginners, and OpenApollo solves this by doing that for you, while also providing a Raspberry Pi CM5, which communicates directly with the low-level hardware, making it possible to control an entire flight with easy, high-level code written on the CM5 (such as with Python). This separation keeps time-critical control on the microcontroller while allowing complex navigation, and algorithms/ML/MV to run on a powerful Linux computer 
+OpenApollo V2 provides a pre-built, open-sourced platform to make one of the most difficult parts of amateur rocketry more tolerable. Designing low-level control is incredibly difficult for beginners, and OpenApollo solves this by doing that for you, while also providing a Raspberry Pi CM5, which communicates directly with the low-level hardware, making it possible to control an entire flight with easy, high-level code written on the CM5 (such as with Python). This separation keeps time-critical control on the microcontroller while allowing complex navigation, and algorithms to run on a powerful Linux computer 
 
 ![3D](./Circuit/PCB/3D_render.png)
 
