@@ -108,13 +108,13 @@ Terminology:
 - RPi CM5: Raspberry Pi Compute Module 5
 
 Basic usage instructions:
-Power
+- **Power**
 - 5V: Power the board using either the USB-C connector or the header labeled 5V.
 - HV: High-voltage, high-current power bus used for servo motors and the MOSFET switches labeled HV.
 - BAT: Battery connector for keeping the RTC (real-time clock) running on the Raspberry Pi CM5 and MPC when the main power is disconnected.
   - Uses a standard 3V coin-cell battery voltage. Do not use batteries with a rated voltage above 3V.
   - The battery can be disconnected during normal operation and only needs to be connected before disconnecting the main power.
-Connectors and GPIO
+- **Connectors and GPIO**
 - IO: Headers such as RPIO0 and MPCIO1 provide access to the GPIO pins of their respective components.
 - SET: The 2×5 header allows you to connect the following Raspberry Pi CM5 pins to GND. The pins are listed from top to bottom:
   1. OSB_OTG_ID
@@ -125,22 +125,22 @@ Connectors and GPIO
 - HC: Soldering header for an HC-12 radio module.
 - GPS: Soldering header for a u-blox-based GPS module.
 - UART / I2C: Headers for connecting external sensors (I2C only) or debugging communication between components.
-Raspberry Pi CM5
+- **Raspberry Pi CM5**
 - PWRB / PWR: The CM5 can be turned on or off using the PWRB button or by briefly connecting the PWR pins together.
 - The CM5 automatically turns on when 5V power is connected.
 - USB: The CM5's USB connector supports USB 2.0 speeds only.
-Sensors
+- **Sensors**
 - The gyroscope, accelerometer, and barometer communicate using I2C.
 - Each sensor's I2C address can be changed by modifying its corresponding resistors.
-Current Measurement
+- **Servo motors' current measurement**
 - SHUNT0 / SHUNT1: These resistors measure servo current consumption in two groups of four servos (2×4).
 - This is particularly useful for zeroing servos without limit switches.
 - The shunt resistance determines the measurement accuracy and power loss:
   - Higher resistance: More accurate measurements, but more heat and power loss.
   - Lower resistance: Less accurate measurements, but less heat and power loss.
 - A resistance between 0.1Ω and 0.25Ω is recommended. Choose the resistor's power rating based on your application.
-Power Regulation
-- U9_VREG: A high-power LDO regulator that converts 5V to 3.3V.
+- **Power Regulation**
+- U9_VREG: A high-power (LDO) regulator that converts 5V to 3.3V.
 - It powers the MPC, accelerometer, barometer, GPS module, and HC-12 radio module.
 - VOUT: The 1×5 header provides access to the regulator's output:
   - Pins 1–2 and 4–5: 3.3V
