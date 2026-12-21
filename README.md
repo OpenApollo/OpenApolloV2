@@ -5,33 +5,32 @@ The OpenApollo Project strives to lower the barrier of entry for beginners into 
 
 Designing the flight controller of a rocket is often the most intimidating parts of such a project, as it needs to be absolutely foolproof. It requires in-depth knowledge to make a high-speed servo-gyro feedback loop for flight stabilization, implement redundancy and failure handling, and have it be able to work in harsh conditions.
 
-OpenApollo V2 provides a pre-built, open-sourced platform to make one of the most difficult parts of amateur rocketry more tolerable. Designing low-level control is incredibly difficult for beginners, and OpenApollo solves this by doing that for you, while also providing a Raspberry Pi CM5, which communicates directly with the low-level hardware, making it possible to control an entire flight with easy, high-level code written on the CM5. This separation keeps time-critical control on the microcontroller while allowing complex guidance, navigation, telemetry, or complex algorithms/ML/MV to run on a powerful Linux computer 
+OpenApollo V2 provides a pre-built, open-sourced platform to make one of the most difficult parts of amateur rocketry more tolerable. Designing low-level control is incredibly difficult for beginners, and OpenApollo solves this by doing that for you, while also providing a Raspberry Pi CM5, which communicates directly with the low-level hardware, making it possible to control an entire flight with easy, high-level code written on the CM5 (such as with Python). This separation keeps time-critical control on the microcontroller while allowing complex navigation, and algorithms/ML/MV to run on a powerful Linux computer 
 
 ![3D](./Circuit/PCB/3D_render.png)
 
 
 # **Upgrades**
 V2 upgrades the following from V1:
- - Smaller PCB size
- - Faster sensor feedback loops, due to low-level control
- - Easier connectivity for optional external sensors
- - More seperation between high-level and low-level parts, so beginners have to look into low-level parts as little as possible
+ - Smaller PCB size.
+ - Faster sensor feedback loops, due to low-level control.
+ - Easier connectivity for optional external sensors.
+ - More seperation between high-level and low-level parts, making it easier for beginners.
 
 
 # **General architecture**
 V2 features the following parts:
- - I3G4250DTR Gyroscope
- - H3LIS200DLTR Accelerometer
- - MS561101BA03-50 Barometer and temperature sensor
+ - I3G4250DTR Gyroscope (Orientation)
+ - H3LIS200DLTR Accelerometer (Acceleration)
+ - MS561101BA03-50 Barometer and temperature sensor (Air pressure and temperature)
  - STM32L412KBT6 as the Servo Feedback Controller [SFC]: Communicates with gyroscope and controls servo motors
  - STM32F745VET6 as the Master Peripheral Controller [MPC]: Communicates with GPS, Barometer, Accelerometer, SFC, Raspberry Pi CM5, and operates 4 high-power MOSFET switches
- - STM32G030F6P6 as a Flight Termination Controller [FTC]: Listens for heartbeats from both STMs, and the CM5, and can reboot both STMs, or trigger emergency protocols, icnluding controlling 3 MOSFET switches
- - Raspberry Pi CM5 running Linux, which can be used for resource-intensive calculations, and to set a flight path or protocols with easy, high-level code
+ - STM32G030F6P6 as a Flight Termination Controller [FTC]: Listens for heartbeats (signals) from both STM32s, and the CM5, and can reboot both STMs, or trigger emergency protocols, icnluding controlling 3 MOSFET switches
+ - Raspberry Pi CM5 running Linux
  - HC-12 for telemetry (range can be increased greatly with an optimal 1/4th wavelength antenna)
 
 
-oshwlab (has not been approved yet, though I'm not sure whether that's even needed):
-https://oshwlab.com/ttomiz/project_hppayogv
+oshwlab: https://oshwlab.com/ttomiz/project_hppayogv
 
 
 # **Bill of materials**
@@ -109,30 +108,46 @@ Terminology:
 - RPi CM5: Raspberry Pi Compute Module 5
 
 Basic usage instructions:
-- 5V input can be provided from the USB-C or header labeled "5V"
-- The header labeled "HV" is a high-voltage and high-current bus for powering servo motors, and MOSFET switches, also labeled with "HV"
-- Connectors labeled "IO" (such as "RPIO0", "MPCIO1") are for accessing GPIOs of their respective parts
-- The 2x5 GPIO labeled "SET" is for setting (tying to GND) the following on the RPi CM5 (from top to bottom):
-   - OSB_OTG_ID
-   - WL_nDisable
-   - BT_nDisable
-   - nRPIBOOT
-   - PMIC_Enable
-- All 3 sensors using I2C (Gyroscope, Accelerometer, Barometer) can have their addresses changed with their respective resistors
-- The RPi CM5's power state can be changed by pressing the button labeled "PWRB" or by shorting the pins labeled "PWR" The RPi CM5 also turns on by default on connecting 5V power
-- The LiPo header labeled "BAT" is for powering the RTC of the RPi CM5 and MPC. This can be disconnected during usage, and connected before removing power to keep the RTC running without needing a coin cell holder. **Uses standard 3V coin-cell battery voltage. Do not use battery with a rated voltage above 3V**
-- Pins labeled "HC" are for soldering an HC-12 radio module.
-- Pins labeled "GPS" are for soldering a U-blox based GPS module
-- Pins labeled with "UART" or "I2C" are for connecting external sensors (only applicable to I2C), or for debugging communication issues on a hardware level
-- Resistors labeled "SHUNT0" and "SHUNT1" are for measuring the current being used by the servos in 2x4 groups. This is useful for zeroing servos without limit switches. A shunt resistor with a higher resistance will produce more accurate current measurements, but will also waste more power and generate more heat. On the contrary; a shunt resistor with a lower resistance will produce a less accurate current measurement, but will waste less power and generate less heat. It is recommended for the shunt resistor to stay within a range of 0.1R-0.25R. Wattage can be selected for your specific usage.
-- The power regulator labeled "U9_VREG" is a high-power LDO (5V --> 3.3V). This powers the MPC, the accelerometer, the barometer, the GPS module, and the HC-12 RF module. 1x5 header labeled "VOUT" can be used to draw power from this regulator's bus. Pins 1-2 and 4-5 are the regulator voltage, while pin 3 is GND. The regulator can handle up to 5A of current draw.
-- Pins labeled "MPCHV0" and "MPCHV1" are high-current MOSFET switches (IRL530NPBF) controlled by the MPC. These draw power form the HV line and feature a 3A flyback diode. Pins labeled "MPC5V0" and "MPC5V1" are also high-current MOSFET switches, but powered from the 5V line. These do not use a flyback diode. This naming scheme applies to the FTC as well, except for "MPC" being replaced by "FTC"
-- The 2x5 header labeled "LINK0" is for programming the MPC and SFC with an ST-Link V2
-- The 1x5 header labaled "LINK1" is for programming the FTC with an ST-Link V2.
-- The USB connector of the RPi CM5 is only capable of USB 2.0 communication speeds
-- Headers labeled "RST" are for resetting their respective STMs, while headers labeled "BOOT" are for changing the boot mode of their respective STMs
+Power
+- 5V: Power the board using either the USB-C connector or the header labeled 5V.
+- HV: High-voltage, high-current power bus used for servo motors and the MOSFET switches labeled HV.
+- BAT: Battery connector for keeping the RTC (real-time clock) running on the Raspberry Pi CM5 and MPC when the main power is disconnected.
+  - Uses a standard 3V coin-cell battery voltage. Do not use batteries with a rated voltage above 3V.
+  - The battery can be disconnected during normal operation and only needs to be connected before disconnecting the main power.
+Connectors and GPIO
+- IO: Headers such as RPIO0 and MPCIO1 provide access to the GPIO pins of their respective components.
+- SET: The 2×5 header allows you to connect the following Raspberry Pi CM5 pins to GND. The pins are listed from top to bottom:
+  1. OSB_OTG_ID
+  2. WL_nDisable
+  3. BT_nDisable
+  4. nRPIBOOT
+  5. PMIC_Enable
+- HC: Soldering header for an HC-12 radio module.
+- GPS: Soldering header for a u-blox-based GPS module.
+- UART / I2C: Headers for connecting external sensors (I2C only) or debugging communication between components.
+Raspberry Pi CM5
+- PWRB / PWR: The CM5 can be turned on or off using the PWRB button or by briefly connecting the PWR pins together.
+- The CM5 automatically turns on when 5V power is connected.
+- USB: The CM5's USB connector supports USB 2.0 speeds only.
+Sensors
+- The gyroscope, accelerometer, and barometer communicate using I2C.
+- Each sensor's I2C address can be changed by modifying its corresponding resistors.
+Current Measurement
+- SHUNT0 / SHUNT1: These resistors measure servo current consumption in two groups of four servos (2×4).
+- This is particularly useful for zeroing servos without limit switches.
+- The shunt resistance determines the measurement accuracy and power loss:
+  - Higher resistance: More accurate measurements, but more heat and power loss.
+  - Lower resistance: Less accurate measurements, but less heat and power loss.
+- A resistance between 0.1Ω and 0.25Ω is recommended. Choose the resistor's power rating based on your application.
+Power Regulation
+- U9_VREG: A high-power LDO regulator that converts 5V to 3.3V.
+- It powers the MPC, accelerometer, barometer, GPS module, and HC-12 radio module.
+- VOUT: The 1×5 header provides access to the regulator's output:
+  - Pins 1–2 and 4–5: 3.3V
+  - Pin 3: GND
+- The regulator supports a maximum current draw of 5A.
 
-
+  
 # **Licensing**
 
 ## Definitions
