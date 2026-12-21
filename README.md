@@ -27,7 +27,7 @@ V2 features the following parts:
  - STM32F745VET6 as the Master Peripheral Controller [MPC]: Communicates with GPS, Barometer, Accelerometer, SFC, Raspberry Pi CM5, and operates 4 high-power MOSFET switches
  - STM32G030F6P6 as a Flight Termination Controller [FTC]: Listens for heartbeats (signals) from both STM32s, and the CM5, and can reboot both STMs, or trigger emergency protocols, icnluding controlling 3 MOSFET switches
  - Raspberry Pi CM5 running Linux
- - HC-12 for telemetry (range can be increased greatly with an optimal 1/4th wavelength antenna)
+ - HC-12 module for telemetry
 
 
 oshwlab: https://oshwlab.com/ttomiz/project_hppayogv
